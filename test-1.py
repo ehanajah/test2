@@ -23,27 +23,30 @@ def dijkstra(graph: nx.Graph, start: str):
  
     return distances
 
-def shortest_path_dijkstra(graph: nx.Graph, start: str, end: str):
-    distances = dijkstra(graph, start)
-    visited = [start]
-    queue = [start]
-    path = [start]
+def shortest_path_dijkstra(graph, start, end):
+    distances = dijkstra(graph, end)
 
-    while queue and queue[0] != end:
-        current_node = queue.pop()
-        to_path = None
-        for neighbor, weight in graph[current_node].items():
-            if neighbor in visited:
-                continue
-            if not to_path:
-                to_path = neighbor
-            else:
-                if distances[neighbor] < distances[to_path]:
-                    to_path = neighbor
-        if to_path and type(to_path) is str:
-            queue.append(to_path)
-            path.append(to_path)
-            visited.append(to_path)
+    current = start
+    path = [current]
+
+    while current != end:
+        next_node = None
+        min_dist = float('inf')
+
+        for neighbor in graph[current]:
+            if distances[neighbor] < min_dist:
+                min_dist = distances[neighbor]
+                next_node = neighbor
+
+        if next_node is None:
+            return None
+
+        if distances[next_node] >= distances[current]:
+            return None
+
+        path.append(next_node)
+        current = next_node
+
     return path
 
 def draw_graph(G: nx.Graph):
